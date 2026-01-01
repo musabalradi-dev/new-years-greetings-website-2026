@@ -1,0 +1,675 @@
+/* إعدادات عامة */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Cairo", "Amiri", sans-serif;
+}
+
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #e74c3c;
+  --light-color: #ecf0f1;
+  --dark-color: #2c3e50;
+  --success-color: #2ecc71;
+  --warning-color: #f39c12;
+  --gradient: linear-gradient(135deg, #1a2980, #26d0ce);
+  --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, #0c2461, #1e3799, #4a69bd);
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* خلفية الألعاب النارية */
+.fireworks-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background: transparent;
+}
+
+/* الهيدر */
+.main-header {
+  background: var(--gradient);
+  color: white;
+  text-align: center;
+  padding: 3rem 1rem;
+  border-bottom-left-radius: 50% 20%;
+  border-bottom-right-radius: 50% 20%;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-header::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 50px 50px;
+  animation: float 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  100% {
+    transform: translateY(-50px) translateX(-50px);
+  }
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.main-header h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.main-header h2 {
+  font-size: 1.8rem;
+  font-weight: 300;
+}
+
+/* الحاوية الرئيسية */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* قسم التهنئة */
+.greeting-section {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  color: var(--primary-color);
+}
+
+.section-header h3 {
+  font-size: 2rem;
+  margin-right: 15px;
+}
+
+.icon-large {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.greeting-text p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: justify;
+  line-height: 1.8;
+}
+
+.highlighted-text {
+  background: linear-gradient(to right, #fdfcfb, #f5e6ca);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-right: 5px solid var(--secondary-color);
+  font-weight: bold;
+  font-size: 1.3rem !important;
+}
+
+.quote {
+  background-color: #f8f9fa;
+  border-right: 4px solid var(--accent-color);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border-radius: 10px;
+  position: relative;
+}
+
+.quote-icon {
+  position: absolute;
+  top: -15px;
+  right: 20px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--accent-color);
+  font-size: 1.5rem;
+}
+
+/* المؤثرات البصرية */
+.visual-effects {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  gap: 30px;
+}
+
+.floating-icon {
+  font-size: 2.5rem;
+  color: var(--secondary-color);
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(2) {
+  color: var(--accent-color);
+  animation-delay: 0.5s;
+}
+
+.floating-icon:nth-child(3) {
+  color: var(--success-color);
+  animation-delay: 1s;
+}
+
+@keyframes floatIcon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* قسم الصور */
+.photos-section {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+}
+
+.photos-section h3 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.photos-section h3 i {
+  margin-left: 15px;
+  color: var(--secondary-color);
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.photo-card {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+  height: 250px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-10px);
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.photo-card:hover .photo-img {
+  transform: scale(1.05);
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 1rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.photo-card:hover .photo-overlay {
+  transform: translateY(0);
+}
+
+/* قسم الأصدقاء */
+.friends-section {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+}
+
+.friends-section h3 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.friends-section h3 i {
+  margin-left: 15px;
+  color: var(--secondary-color);
+}
+
+.friends-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.friend-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 5px solid var(--secondary-color);
+}
+
+.friend-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.friend-avatar {
+  font-size: 4rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+.friend-card h4 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.friend-card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.wish-btn {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.wish-btn:hover {
+  background-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+/* قسم الأمنيات */
+.wishes-section {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+}
+
+.wishes-section h3 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.wishes-section h3 i {
+  margin-left: 15px;
+  color: var(--secondary-color);
+}
+
+.wishes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.wish-card {
+  background-color: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+  border-bottom: 5px solid var(--success-color);
+}
+
+.wish-card:hover {
+  transform: translateY(-10px);
+}
+
+.wish-icon {
+  font-size: 3rem;
+  color: var(--success-color);
+  margin-bottom: 1rem;
+}
+
+.wish-card h4 {
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.wish-card p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* نموذج إضافة أمنية */
+.add-wish-form {
+  background-color: #f8f9fa;
+  border-radius: 15px;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.add-wish-form h4 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.form-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+#wish-input {
+  flex: 1;
+  padding: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 50px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+#wish-input:focus {
+  border-color: var(--secondary-color);
+}
+
+#add-wish-btn {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+#add-wish-btn:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+.wish-list {
+  margin-top: 1.5rem;
+}
+
+.wish-item {
+  background-color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delete-wish {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* قسم العد التنازلي */
+.countdown-section {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.countdown-section h3 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdown-section h3 i {
+  margin-left: 15px;
+  color: var(--secondary-color);
+}
+
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  background: var(--gradient);
+  color: white;
+  border-radius: 15px;
+  padding: 1.5rem 2rem;
+  min-width: 130px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.countdown-item span {
+  font-size: 3rem;
+  font-weight: bold;
+  display: block;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.countdown-item p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+/* الفوتر */
+.main-footer {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 3rem 1.5rem 1.5rem;
+  border-top-left-radius: 30% 20px;
+  border-top-right-radius: 30% 20px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h4 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--light-color);
+  border-bottom: 2px solid var(--secondary-color);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-5px);
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* تأثيرات تفاعلية */
+.confetti {
+  position: fixed;
+  width: 15px;
+  height: 15px;
+  background-color: var(--accent-color);
+  top: -10px;
+  z-index: 9999;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .main-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .main-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .greeting-section,
+  .photos-section,
+  .friends-section,
+  .wishes-section,
+  .countdown-section {
+    padding: 1.5rem;
+  }
+
+  .countdown-item {
+    min-width: 100px;
+    padding: 1rem 1.5rem;
+  }
+
+  .countdown-item span {
+    font-size: 2.5rem;
+  }
+
+  .photos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group {
+    flex-direction: column;
+  }
+
+  #add-wish-btn {
+    width: 100%;
+    padding: 1rem;
+  }
+}
